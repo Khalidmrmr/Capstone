@@ -24,10 +24,10 @@
 ## 1. Team Names, Advisor, and Project Abstract
 
 ### Team bullriders
-* **Rehman Khalid** | Computer Science | khalirn@mail.uc.edu
+* **Rehman Khalid** | Computer Science | khalidmr@mail.uc.edu
 * **Jace Schubert** | Computer Science | schubejb@mail.uc.edu
-* **Clare Hooper** | Computer Science | hooperce@mail.uc.edu
-* **Arya Garg** | Computer Science | gargar@mail.uc.edu
+* **Clare Hooper** | Computer Science | hoopercm@mail.uc.edu
+* **Arya Garg** | Computer Science | garga3@mail.uc.edu
 
 ### Faculty Advisor
 * **Dr. Hrishikesh Bhide** | Department of Computer Science, University of Cincinnati
@@ -142,6 +142,19 @@ The implementation horizon spans January 11, 2027 through April 01, 2027, culmin
 
 ---
 
+### 4.1 Readiness for Senior Design II
+
+**Least certain design element: the motion-to-glass latency budget (NFR-01, 250 ms at 28 fps), and with it the live try-on path (REQ-11).** Nothing in the pipeline has been measured on the mirror hardware. The budget depends on the Kinect to shared memory to pose to video encode to Media3 chain on an Android 6 display, and we have had no lab access to test it. Parallax is a related risk: a garment drawn on the glass only lines up from one eye position, which is why the design uses an avatar and keeps live overlay as a Could-have.
+
+**Plan to resolve it:**
+1. In the first week of lab access (implementation horizon starts 2027-01-11), run TC-12 and TC-12b on the Staging environment with a stub renderer, before building the full try-on stream.
+2. Check the result at M13 (2027-03-05, try-on stream alpha). The hard gate is M14 (2027-03-26, latency gate).
+3. If p95 is over 250 ms, apply the fallbacks already in the specification in this order: drop to 480p (interface I4), then drop REQ-11. NFR-01 is a Must and REQ-11 is a Could, so we give up the Could rather than miss the Must.
+
+Evidence that the geometry itself works: a head-only Kinect try-on prototype (13 commits dated 2026-11-18) anchored a garment to the user's eyes using the depth data.
+
+---
+
 ## 5. ABET Concerns Essay
 
 Our design explicitly evaluates economic feasibility, manufacturability, cybersecurity, regulatory compliance, and ethical data governance:
@@ -167,10 +180,7 @@ Our formal Fall Senior Design presentation was delivered and evaluated by our fa
 
 ## 7. Self-Assessment Essays
 
-* **Jace Schubert:** [`notebooks/schubert_notebook.md`](notebooks/schubert_notebook.md)
-* **Rehman Khalid:** [`notebooks/khalid_notebook.md`](notebooks/khalid_notebook.md)
-* **Arya Garg:** [`notebooks/garg_notebook.md`](notebooks/garg_notebook.md)
-* **Clare Hooper:** [`notebooks/hooper_notebook.md`](notebooks/hooper_notebook.md)
+Each member wrote an individual Team and Self Assessment (Part A peer ratings, Part B how we divided work and made decisions, Part C personal growth). These are uploaded to Canvas as PDFs and are deliberately not committed here, because they contain peer ratings. The design notebooks are linked in [10.4](#104-evidence-of-course-effort--45-hours-per-member).
 
 ---
 
@@ -220,11 +230,13 @@ Comprehensive professional biographies highlighting education, previous co-op an
 * `/notebooks/`: Individual 14-week student design notebooks.
 
 ### 10.3 Meeting Notes & Governance Records
-* **Advisor Progress Reviews:** Held with Dr. Hrishikesh Bhide (Formal review November 18, 2026).
+* **Team meetings:** Weekly, on Fridays (Teams invite from 2026-10-16), later moved to Thursdays, and sometimes right after class. We did not keep formal minutes. Meetings were used to decide who is doing what and who wants ownership of what; those ownership decisions are recorded in the [Team Contract](Team_Contract.docx) roles table and in README §8.
+* **Advisor review:** Dr. Hrishikesh Bhide, formal review 2026-11-18, recorded in [`Presentation/Advisor_Feedback.md`](Presentation/Advisor_Feedback.md) and [`Technical_Specification.md`](Technical_Specification.md) §6.
+* **Decisions and rationale:** The choice to move from AR overlay to an avatar is recorded in the [Requirements Document](Requirements_Document.md) (REQ-11 is a Could) and the [Technical Specification](Technical_Specification.md) (L3 Body Representation).
 
 ### 10.4 Evidence of Course Effort (&ge; 45 Hours per Member)
-Each team member has maintained a 14-week engineering notebook detailing weekly deliverables, architectural decisions, blockers, and tracked effort:
+Each member keeps a 14-week design notebook (weekly work, decisions, hours, blockers, total). Notebooks written after the fact are labeled *reconstructed* in the entry; hours in those are estimates, cross-checkable against repository commits, Canvas dates and the meeting invite.
 * **Jace Schubert:** [`notebooks/schubert_notebook.md`](notebooks/schubert_notebook.md)
 * **Rehman Khalid:** [`notebooks/khalid_notebook.md`](notebooks/khalid_notebook.md)
-* **Arya Garg:** [`notebooks/garg_notebook.md`](notebooks/garg_notebook.md)
+* **Arya Garg:** [`notebooks/garg_notebook.md`](notebooks/garg_notebook.md) (58.0 h, reconstructed)
 * **Clare Hooper:** [`notebooks/hooper_notebook.md`](notebooks/hooper_notebook.md)

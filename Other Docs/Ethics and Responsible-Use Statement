@@ -77,7 +77,7 @@ All four members used generative AI to help with drafting and routine code assis
 | Generative AI assistant | Rehman Khalid | Draft wording and routine integration-code help | Generally OK | Compare output with team designs; review code before using |
 | Generative AI assistant | Jace Schubert | Draft system notes and routine embedded-code help | Generally OK | Check commands/configuration against the target device |
 | Generative AI assistant | Clare Hooper | Draft ML notes and routine script/code help | Generally OK | Check logic against team plan and test retained code |
-| Generative AI assistant | Arya Garg | Draft documentation/UI text and routine UI-code help | Generally OK | Edit wording and check UI suggestions against requirements |
+| Generative AI assistant | Arya Garg | Organize scratch work into notes; draft documentation and routine UI-code help | Generally OK | Notes are a mirror of my own working; check output against requirements and the repo before committing |
 | Generative AI assistant | All members | Architecture, schema, priorities or ethics judgments | Not a substitute for | These remain team decisions; AI suggestions must be independently assessed, not accepted as authority |
 
 **Team confirmations**
